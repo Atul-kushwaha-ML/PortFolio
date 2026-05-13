@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atul -> ml enginear</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+
+<body>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">Initializing</div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- Particles Canvas -->
+    <canvas id="particles"></canvas>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#hero" onclick="closeMobileNav()">Home</a>
+        <a href="#about" onclick="closeMobileNav()">About</a>
+        <a href="#skills" onclick="closeMobileNav()">Skills</a>
+        <a href="#projects" onclick="closeMobileNav()">Projects</a>
+        <a href="#experience" onclick="closeMobileNav()">Experience</a>
+        <a href="#blog" onclick="closeMobileNav()">Blog</a>
+        <a href="#contact" onclick="closeMobileNav()">Contact</a>
+        <a href="javascript:void(0)" onclick="closeMobileNav();openAuth('login')">Login</a>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="#hero" class="nav-logo">
+            <span class="dot"></span>
+            <span>Atul</span>.ml
+        </a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#blog">Blog</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-auth">
+            <button class="btn btn-ghost" onclick="openAuth('login')">Login</button>
+            <button class="btn btn-primary" onclick="openAuth('register')">Sign Up</button>
+        </div>
+        <button class="hamburger" onclick="toggleMobileNav()">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="grid-bg"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge"><span class="live-dot"></span> Available for work</div>
+            <h1>
+                <div class="line"><span>Atul</span></div>
+                <div class="line"><span class="gradient">Kushwaha</span></div>
+            </h1>
+            <div class="hero-sub">AI / ML Engineer</div>
+            <div class="hero-typing"><span id="typingText"></span><span class="typing-cursor"></span></div>
+            <p class="hero-desc">I build intelligent systems that push the boundaries of machine learning, deep
+                learning, and generative AI. Passionate about creating production-ready AI solutions that solve
+                real-world problems.</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">
+                    ⟶ View Projects
+                </a>
+
+                <a href="#contact" class="btn btn-ghost">
+                    Contact Me
+                </a>
+                <!-- <button class="btn btn-primary"><a href="#projects">⟶ View Projects</a></button>
+                <button class="btn btn-ghost">Contact Me</button> -->
+                <button class="btn btn-purple" onclick="downloadResume()">↓ Resume</button>
+            </div>
+            <!-- <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="num" data-count="5">0</div>
+                    <div class="label">Projects</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num" data-count="0">0</div>
+                    <div class="label">Years Exp</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num" data-count="12">0</div>
+                    <div class="label">Research Papers</div>
+                </div> -->
+                <!-- <div class="hero-stat">
+                    <div class="num" data-count="2">0</div>
+                    <div class="label">Certifications</div>
+                </div> -->
+            <!-- </div> --> 
+        </div>
+        <div class="hero-visual">
+            <svg viewBox="0 0 400 400" fill="none">
+                <circle cx="200" cy="200" r="150" stroke="rgba(0,229,255,0.1)" stroke-width="1" />
+                <circle cx="200" cy="200" r="100" stroke="rgba(168,85,247,0.1)" stroke-width="1" />
+                <circle cx="200" cy="200" r="50" stroke="rgba(0,229,255,0.15)" stroke-width="1" />
+                <circle cx="200" cy="80" r="6" fill="rgba(0,229,255,0.5)">
+                    <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200"
+                        dur="20s" repeatCount="indefinite" />
+                </circle>
+                <circle cx="300" cy="200" r="4" fill="rgba(168,85,247,0.5)">
+                    <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="-360 200 200"
+                        dur="15s" repeatCount="indefinite" />
+                </circle>
+                <circle cx="200" cy="150" r="3" fill="rgba(0,229,255,0.3)">
+                    <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200"
+                        dur="10s" repeatCount="indefinite" />
+                </circle>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+        <div class="about-grid">
+            <div class="reveal">
+                <div class="section-label">// About</div>
+                <div class="section-title">Building the<br>future with AI</div>
+                <div class="about-text">
+                    <p>I'm <span class="highlight">Atul Kushwaha</span>, an aspiring AI/ML Engineer from India, passionate about building intelligent systems using Artificial Intelligence and Machine Learning. I’m currently focused on learning and developing projects in Machine Learning, Deep Learning, Computer Vision, NLP, and Generative AI..</p>
+                    <p>I enjoy working on real-world AI projects and exploring how modern technologies like Large Language Models (LLMs) can solve practical problems. My learning journey includes Python, AI model development, backend technologies, and scalable AI applications..</p>
+                    <p>Alongside my studies, I actively improve my skills through hands-on projects, research exploration, and continuous learning from modern AI resources and communities. I’m also interested in open-source development and creating impactful AI solutions for the future.</p>
+                </div>
+                <div class="about-info">
+                    <div class="about-info-item">
+                        <div class="label">Location</div>
+                        <div class="value">Bhopal, IN</div>
+                    </div>
+                    <div class="about-info-item">
+                        <div class="label">Experience</div>
+                        <div class="value">Fresher</div>
+                    </div>
+                    <div class="about-info-item">
+                        <div class="label">Focus</div>
+                        <div class="value">GenAI & CV</div>
+                    </div>
+                    <div class="about-info-item">
+                        <div class="label">Degree</div>
+                        <div class="value">B.tech CSE</div>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal reveal-delay-2">
+                <div class="section-label">// Timeline</div>
+                <div class="timeline">
+                    <!-- <div class="timeline-item">
+                        <div class="year">2024 — Present</div>
+                        <h4>Senior ML Engineer</h4>
+                        <div class="org">NeuralForge AI</div>
+                        <p>Leading the computer vision team. Built an end-to-end object detection pipeline serving 2M+
+                            requests/day. Architecting RAG-based LLM applications.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="year">2022 — 2024</div>
+                        <h4>ML Engineer</h4>
+                        <div class="org">DataMinds Labs</div>
+                        <p>Developed NLP models for multilingual sentiment analysis. Deployed TensorFlow Serving
+                            infrastructure on Kubernetes. Reduced inference latency by 40%.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="year">2020 — 2022</div>
+                        <h4>M.Tech in Computer Science</h4>
+                        <div class="org">IIT Hyderabad</div>
+                        <p>Specialized in Machine Learning and AI. Thesis on attention mechanisms for medical image
+                            segmentation. Published 4 papers during the program.</p>
+                    </div> -->
+                    <div class="timeline-item">
+                        <div class="year">2023-2027</div>
+                        <h4>B.Tech in AIML</h4>
+                        <div class="org">Rajiv Gandhi Proudyogiki Vishwavidyalaya</div>
+                        <p>Graduated with distinction. Led the AI/ML club.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+        <div class="reveal">
+            <div class="section-label">// Skills</div>
+            <div class="section-title">Technical Arsenal</div>
+            <div class="section-desc">Tools and technologies I use to turn ideas into intelligent systems.</div>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-category reveal reveal-delay-1">
+                <h3><span class="icon">⟨/⟩</span> Programming</h3>
+                <div class="skill-item">
+                    <div class="skill-header"><span class="skill-name">Python</span><span class="skill-pct">95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.95"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span class="skill-name">Java</span><span class="skill-pct">60%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.60"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span class="skill-name">JavaScript</span><span
+                            class="skill-pct">40%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.40"></div>
+                    </div>
+                </div>
+                <!-- <div class="skill-item">
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.70"></div>
+                    </div>
+                </div> -->
+                <div class="skill-item">
+                    <div class="skill-header"><span class="skill-name">SQL</span><span class="skill-pct">75%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.75"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-category reveal reveal-delay-2">
+                <h3><span class="icon">◎</span> AI / ML</h3>
+                <div class="skill-item">
+                    <div class="skill-header"><span class="skill-name">TensorFlow</span><span
+                            class="skill-pct">92%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.92"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span class="skill-name">PyTorch</span><span class="skill-pct">90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.90"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span class="skill-name">Scikit-learn</span><span
+                            class="skill-pct">85%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.85"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span class="skill-name">OpenCV</span><span class="skill-pct">85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.85"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span class="skill-name">Hugging Face</span><span
+                            class="skill-pct">80%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.80"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-category reveal reveal-delay-3">
+                <h3><span class="icon">⬡</span> Deep Learning</h3>
+                <div class="skill-item">
+                    <div class="skill-header"><span class="skill-name">CNN / ResNet</span><span
+                            class="skill-pct">90%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.90"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span class="skill-name">RNN / LSTM</span><span
+                            class="skill-pct">85%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.85"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span class="skill-name">Transformers</span><span
+                            class="skill-pct">80%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.80"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span class="skill-name">GANs</span><span class="skill-pct">80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.80"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span class="skill-name">NLP / LLMs</span><span
+                            class="skill-pct">85%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.87"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-category reveal reveal-delay-4">
+                <h3><span class="icon">⚙</span> Backend & Tools</h3>
+                <div class="skill-item">
+                    <div class="skill-header"><span class="skill-name">Flask</span><span class="skill-pct">50%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.50"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span class="skill-name">Django</span><span class="skill-pct">85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.85"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span class="skill-name">Docker</span><span class="skill-pct">82%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.82"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span class="skill-name">Git / GitHub</span><span
+                            class="skill-pct">85%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.85"></div>
+                    </div>
+                </div>
+                <!-- <div class="skill-item">
+                    <div class="skill-header"><span class="skill-name">Linux / Bash</span><span
+                            class="skill-pct">85%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="--w:0.85"></div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+
+        <!-- Tech Stack Icons -->
+        <div style="margin-top:64px" class="reveal">
+            <div class="section-label">// Tech Stack</div>
+            <div class="tech-grid" style="margin-top:24px">
+                <div class="tech-item"><span class="tech-icon">🐍</span><span class="tech-name">Python</span></div>
+                <div class="tech-item"><span class="tech-icon">🔥</span><span class="tech-name">PyTorch</span></div>
+                <div class="tech-item"><span class="tech-icon">🧠</span><span class="tech-name">TensorFlow</span></div>
+                <div class="tech-item"><span class="tech-icon">👁</span><span class="tech-name">OpenCV</span></div>
+                <div class="tech-item"><span class="tech-icon">🤗</span><span class="tech-name">HuggingFace</span></div>
+                <div class="tech-item"><span class="tech-icon">⚗</span><span class="tech-name">Flask</span></div>
+                <!-- <div class="tech-item"><span class="tech-icon">⚡</span><span class="tech-name">FastAPI</span></div> -->
+                <div class="tech-item"><span class="tech-icon">🐳</span><span class="tech-name">Docker</span></div>
+                <!-- <div class="tech-item"><span class="tech-icon">☁</span><span class="tech-name">AWS</span></div> -->
+                <!-- <div class="tech-item"><span class="tech-icon">🐧</span><span class="tech-name">Linux</span></div> -->
+                <div class="tech-item"><span class="tech-icon">🐼</span><span class="tech-name">Pandas</span></div>
+                <div class="tech-item"><span class="tech-icon">🗄</span><span class="tech-name">SQLite</span></div>
+                <div class="tech-item"><span class="tech-icon">🎲</span><span class="tech-name">NumPy</span></div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+        <div class="reveal">
+            <div class="section-label">// Projects</div>
+            <div class="section-title">Selected Work</div>
+            <div class="section-desc">A showcase of AI/ML projects spanning computer vision, NLP, and generative AI.
+            </div>
+        </div>
+        <div class="projects-filter reveal">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="cv">Computer Vision</button>
+            <button class="filter-btn" data-filter="nlp">NLP</button>
+            <button class="filter-btn" data-filter="genai">Generative AI</button>
+            <button class="filter-btn" data-filter="mlops">MLOps</button>
+        </div>
+        <div class="projects-grid" id="projectsGrid">
+            <!-- Projects are rendered by JS -->
+        </div>
+    </section>
+
+    <!-- Experience / Research 
+    <section class="section" id="experience">
+        <div class="reveal">
+            <div class="section-label">// Research & Publications</div>
+            <div class="section-title">Research Work</div>
+        </div>
+        <div class="exp-grid">
+            <div class="reveal">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="year">2025</div>
+                        <h4>Efficient Attention for Real-Time Object Detection</h4>
+                        <div class="org">CVPR 2025 — Accepted</div>
+                        <p>Proposed a lightweight attention mechanism reducing computational overhead by 60% while
+                            maintaining mAP on COCO.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="year">2024</div>
+                        <h4>Multilingual RAG with Low-Resource Adaptation</h4>
+                        <div class="org">ACL 2024</div>
+                        <p>Developed a retrieval-augmented generation framework supporting 14 Indian languages with
+                            minimal training data.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="year">2023</div>
+                        <h4>GAN-based Medical Image Super-Resolution</h4>
+                        <div class="org">MICCAI 2023</div>
+                        <p>Created a specialized GAN architecture for enhancing low-resolution MRI scans with 4x
+                            upscaling factor.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal reveal-delay-2">
+                <div class="section-label" style="margin-bottom:24px">// Certifications</div>
+                <div class="cert-grid" style="margin-top:0">
+                    <div class="cert-card">
+                        <div class="cert-icon">🏆</div>
+                        <h4>Deep Learning Specialization</h4>
+                        <div class="cert-org">DeepLearning.AI</div>
+                        <div class="cert-year">2024</div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-icon">☁️</div>
+                        <h4>AWS ML Specialty</h4>
+                        <div class="cert-org">Amazon Web Services</div>
+                        <div class="cert-year">2024</div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-icon">🧠</div>
+                        <h4>TensorFlow Developer</h4>
+                        <div class="cert-org">Google</div>
+                        <div class="cert-year">2023</div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-icon">📊</div>
+                        <h4>Data Science Professional</h4>
+                        <div class="cert-org">IBM</div>
+                        <div class="cert-year">2023</div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-icon">🤖</div>
+                        <h4>Generative AI with LLMs</h4>
+                        <div class="cert-org">Coursera / AWS</div>
+                        <div class="cert-year">2024</div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-icon">🐳</div>
+                        <h4>Docker & Kubernetes</h4>
+                        <div class="cert-org">Linux Foundation</div>
+                        <div class="cert-year">2023</div>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+
+        <!-- Stats -->
+        <!-- <div class="stats-section reveal" style="margin-top:80px">
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-num" data-count="1200">0</div>
+                <div class="stat-label">GitHub Stars</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔀</div>
+                <div class="stat-num" data-count="340">0</div>
+                <div class="stat-label">Contributions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-num" data-count="45">0</div>
+                <div class="stat-label">Repositories</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏅</div>
+                <div class="stat-num" data-count="580">0</div>
+                <div class="stat-label">LeetCode Solved</div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Blog -->
+    <section class="section" id="blog">
+        <div class="reveal">
+            <div class="section-label">// Blog</div>
+            <div class="section-title">Latest Writings</div>
+            <div class="section-desc">Thoughts on AI, ML engineering, and building intelligent systems.</div>
+        </div>
+        <div class="blog-grid">
+            <div class="blog-card reveal reveal-delay-1">
+                <div class="blog-header"><span class="blog-emoji">🧬</span></div>
+                <div class="blog-body">
+                    <div class="blog-date">Mar 2026</div>
+                    <h4>Building Production-Ready RAG Systems: Lessons from Scale</h4>
+                    <p>Deep dive into the architecture decisions, embedding strategies, and retrieval optimizations that
+                        made our RAG system handle 10K queries per minute.</p>
+                </div>
+            </div>
+            <div class="blog-card reveal reveal-delay-2">
+                <div class="blog-header"><span class="blog-emoji">⚡</span></div>
+                <div class="blog-body">
+                    <div class="blog-date">Feb 2026</div>
+                    <h4>Why I Switched from TensorFlow to PyTorch (And Back)</h4>
+                    <p>A practical comparison of both frameworks for different ML workloads — when to use which and why
+                        the debate is more nuanced than you think.</p>
+                </div>
+            </div>
+            <div class="blog-card reveal reveal-delay-3">
+                <div class="blog-header"><span class="blog-emoji">🎯</span></div>
+                <div class="blog-body">
+                    <div class="blog-date">Jan 2026</div>
+                    <h4>Fine-Tuning LLMs on a Budget: A Complete Guide</h4>
+                    <p>Step-by-step walkthrough of LoRA, QLoRA, and adapter-based fine-tuning techniques that let you
+                        customize billion-parameter models on a single GPU.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+        <div class="reveal">
+            <div class="section-label">// Contact</div>
+            <div class="section-title">Let's Connect</div>
+            <div class="section-desc">Have a project in mind, research collaboration, or just want to chat about AI?
+                Reach out.</div>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info reveal">
+                <div class="contact-item">
+                    <div class="ci-icon">📧</div>
+                    <div>
+                        <div class="ci-label">Email</div>
+                        <div class="ci-value">kushwahaatul707@gmail.com</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="ci-icon">📍</div>
+                    <div>
+                        <div class="ci-label">Location</div>
+                        <div class="ci-value">Bhopal, India</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="ci-icon">💼</div>
+                    <div>
+                        <div class="ci-label">LinkedIn</div>
+                        <div class="ci-value"><a href="https://www.linkedin.com/in/atul-kushwaha-492981358/">LinkedIn</a></div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="ci-icon">🐙</div>
+                    <div>
+                        <div class="ci-label">GitHub</div>
+                        <div class="ci-value"><a href="https://github.com/Atul-kushwaha-ML">Github</a></div>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form reveal reveal-delay-2" onsubmit="handleContact(event)">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" placeholder="Project inquiry, collaboration, etc.">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea placeholder="Tell me about your project or idea..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">⟶ Send
+                    Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#blog">Blog</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p>Designed & built by Atul Kushwaha — © 2026</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot -->
+    <button class="chatbot-toggle" id="chatToggle" onclick="toggleChat()">🤖</button>
+    <div class="chatbot-panel" id="chatPanel">
+        <div class="chatbot-header">
+            <h4><span class="live-dot"></span> AI Assistant</h4>
+            <button class="chatbot-close" onclick="toggleChat()">✕</button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="chat-msg bot">Hey! 👋 I'm Atul's AI assistant. Ask me anything about his work, skills, or
+                projects.</div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Ask me anything..."
+                onkeydown="if(event.key==='Enter')sendChat()">
+            <button onclick="sendChat()">→</button>
+        </div>
+    </div>
+
+    <!-- Auth Overlay -->
+    <div class="auth-overlay" id="authOverlay">
+        <!-- Login -->
+        <div class="auth-card" id="loginCard" style="display:none">
+            <button class="auth-close" onclick="closeAuth()">✕</button>
+            <h2>Welcome back</h2>
+            <p class="auth-sub">Sign in to access the admin dashboard</p>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group"><label>Email</label><input type="email" id="loginEmail"
+                        placeholder="admin@atul.ml" required></div>
+                <div class="form-group"><label>Password</label><input type="password" id="loginPass"
+                        placeholder="••••••••" required></div>
+                <button type="submit" class="btn btn-primary">Sign In</button>
+            </form>
+        
+            <div class="auth-switch">Don't have an account? <a href="javascript:void(0)"
+                    onclick="switchAuth('register')">Register</a></div>
+        </div>
+        <!-- Register -->
+        <div class="auth-card" id="registerCard" style="display:none">
+            <button class="auth-close" onclick="closeAuth()">✕</button>
+            <h2>Create account</h2>
+            <p class="auth-sub">Register for admin access</p>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group"><label>Name</label><input type="text" id="regName" placeholder="Full name"
+                        required></div>
+                <div class="form-group"><label>Email</label><input type="email" id="regEmail"
+                        placeholder="your@email.com" required></div>
+                <div class="form-group"><label>Password</label><input type="password" id="regPass"
+                        placeholder="Min 6 characters" required></div>
+                <div class="form-group"><label>Confirm Password</label><input type="password" id="regConfirm"
+                        placeholder="Confirm password" required></div>
+                <button type="submit" class="btn btn-primary">Create Account</button>
+            </form>
+            <div class="auth-switch">Already have an account? <a href="javascript:void(0)"
+                    onclick="switchAuth('login')">Login</a></div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="dashboard-overlay" id="dashOverlay">
+        <div class="dash-header">
+            <h2>⬡ Admin Dashboard</h2>
+            <div style="display:flex;gap:12px">
+                <button class="btn btn-ghost" onclick="closeDash()">← Back to Site</button>
+                <button class="btn btn-ghost" onclick="handleLogout()"
+                    style="border-color:rgba(239,68,68,0.3);color:#ef4444">Logout</button>
+            </div>
+        </div>
+        <div class="dash-body">
+            <div class="dash-tabs">
+                <button class="dash-tab active" data-panel="projects-panel">Projects</button>
+                <button class="dash-tab" data-panel="skills-panel">Skills</button>
+                <button class="dash-tab" data-panel="about-panel">About</button>
+            </div>
+
+            <!-- Projects Panel -->
+            <div class="dash-panel active" id="projects-panel">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+                    <h3>Manage Projects</h3>
+                    <button class="btn btn-primary" onclick="showAddProject()">+ Add Project</button>
+                </div>
+                <!-- Add/Edit Project Form -->
+                <div id="projectFormWrap" style="display:none;margin-bottom:32px">
+                    <div
+                        style="padding:32px;background:var(--glass);border:1px solid var(--glass-border);border-radius:16px">
+                        <h3 id="projectFormTitle" style="margin-bottom:24px">Add New Project</h3>
+                        <form class="dash-form" onsubmit="saveProject(event)">
+                            <input type="hidden" id="projEditId">
+                            <div class="form-group"><label>Title</label><input type="text" id="projTitle"
+                                    placeholder="Project title" required></div>
+                            <div class="form-group"><label>Description</label><textarea id="projDesc"
+                                    placeholder="Project description" required></textarea></div>
+                            <div class="form-group"><label>Technologies (comma separated)</label><input type="text"
+                                    id="projTech" placeholder="Python, TensorFlow, OpenCV" required></div>
+                            <div class="form-group"><label>Category</label>
+                                <select id="projCat">
+                                    <option value="cv">Computer Vision</option>
+                                    <option value="nlp">NLP</option>
+                                    <option value="genai">Generative AI</option>
+                                    <option value="mlops">MLOps</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label>GitHub URL</label><input type="text" id="projGithub"
+                                    placeholder="https://github.com/..."></div>
+                            <div class="form-group"><label>Live Demo URL</label><input type="text" id="projDemo"
+                                    placeholder="https://..."></div>
+                            <div class="form-group"><label>Emoji Icon</label><input type="text" id="projEmoji"
+                                    placeholder="🤖" maxlength="4"></div>
+                            <div style="display:flex;gap:12px">
+                                <button type="submit" class="btn btn-primary">Save Project</button>
+                                <button type="button" class="btn btn-ghost" onclick="hideProjectForm()">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="dash-projects-list" id="dashProjectsList"></div>
+            </div>
+
+            <!-- Skills Panel -->
+            <div class="dash-panel" id="skills-panel">
+                <h3 style="margin-bottom:24px">Update Skills</h3>
+                <p style="color:var(--text2);font-size:14px;margin-bottom:24px">Edit skill percentages and save. Changes
+                    appear immediately on the site.</p>
+                <div id="dashSkillsList" class="dash-form"></div>
+                <button class="btn btn-primary" style="margin-top:16px" onclick="saveSkills()">Save Skills</button>
+            </div>
+
+            <!-- About Panel -->
+            <div class="dash-panel" id="about-panel">
+                <h3 style="margin-bottom:24px">Update About Section</h3>
+                <form class="dash-form" onsubmit="saveAbout(event)">
+                    <div class="form-group"><label>Bio (Paragraph 1)</label><textarea id="aboutBio1"
+                            rows="3"></textarea></div>
+                    <div class="form-group"><label>Bio (Paragraph 2)</label><textarea id="aboutBio2"
+                            rows="3"></textarea></div>
+                    <div class="form-group"><label>Bio (Paragraph 3)</label><textarea id="aboutBio3"
+                            rows="3"></textarea></div>
+                    <div class="form-group"><label>Location</label><input type="text" id="aboutLoc"></div>
+                    <div class="form-group"><label>Experience</label><input type="text" id="aboutExp"></div>
+                    <div class="form-group"><label>Focus</label><input type="text" id="aboutFocus"></div>
+                    <div class="form-group"><label>Degree</label><input type="text" id="aboutDeg"></div>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast"
+        style="position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(100px);padding:14px 28px;background:rgba(10,10,26,0.95);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:12px;font-size:13px;font-weight:600;z-index:100001;transition:transform .4s cubic-bezier(.22,1,.36,1);display:flex;align-items:center;gap:8px">
+    </div>
+
+    <script src="static/js/script.js"></script>
+</body>
+
+</html>
